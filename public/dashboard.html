@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    .nav { display: flex; justify-content: space-between; margin-bottom: 30px; }
+    .btn { padding: 10px 15px; background: #dc3545; color: white; text-decoration: none; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <h1>User Dashboard</h1>
+    <button id="logoutBtn" class="btn">Logout</button>
+  </div>
+  
+  <div id="userInfo"></div>
+  
+  <script>
+    // Check if user is logged in
+    const user = JSON.parse(sessionStorage.getItem('user'));
+    
+    if (!user) {
+      window.location.href = '/login.html';
+    } else {
+      document.getElementById('userInfo').innerHTML = `
+        <h2>Welcome, ${user.full_name || user.username}!</h2>
+        <p><strong>Username:</strong> ${user.username}</p>
+        <p><strong>Role:</strong> ${user.role}</p>
+      `;
+    }
+    
+    // Logout button
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('user');
+      window.location.href = '/login.html';
+    });
+  </script>
+</body>
+</html>
